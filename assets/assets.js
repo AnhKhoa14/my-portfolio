@@ -83,6 +83,7 @@ export const workData = [
         title: 'Frontend project',
         description: 'Web Design',
         bgImage: work1,
+        demoLink: "https://drive.google.com/drive/folders/1z8qUaM0lNQ0UhHIjwT3qtydVcNeRLqGj"
     },
     {
         title: 'Geo based app',
@@ -98,6 +99,7 @@ export const workData = [
         title: 'UI/UX designing',
         description: 'UI/UX Design',
         bgImage: work4,
+        demoLink: "https://www.figma.com/design/JeoNDdn9NhxFOnlnIfVgND/Viet-Chef?node-id=0-1&p=f"
     },
 ]
 

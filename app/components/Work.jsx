@@ -44,30 +44,53 @@ const Work = ({ isDarkMode }) => {
         transition={{ duration: 0.6, delay: 0.9 }}
         className="grid grid-cols-auto my-10 gap-5 dark:text-black"
       >
-        {workData.map((project, index) => (
-          <motion.div
-            key={index}
-            whileHover={{ scale: 1.05 }}
-            transition={{ duration: 0.3 }}
-            className="aspect-square bg-no-repeat bg-cover bg-center rounded-lg relative cursor-pointer group"
-            style={{ backgroundImage: `url(${project.bgImage.src})` }}
-          >
-            <div className="bg-white w-10/12 rounded-md absolute bottom-5 left-1/2 -translate-x-1/2 py-3 px-5 flex items-center justify-between duration-500 group-hover:bottom-7">
-              <div>
-                <h2 className="font-semibold">{project.title}</h2>
-                <p className="text-sm text-gray-700">{project.description}</p>
+        {workData.map((project, index) => {
+          const card = (
+            <motion.div
+              key={index}
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.3 }}
+              className="aspect-square bg-no-repeat bg-cover bg-center rounded-lg relative cursor-pointer group"
+              style={{ backgroundImage: `url(${project.bgImage.src})` }}
+            >
+              <div className="bg-white w-10/12 rounded-md absolute bottom-5 left-1/2 -translate-x-1/2 py-3 px-5 flex items-center justify-between duration-500 group-hover:bottom-7">
+                <div>
+                  <h2 className="font-semibold">{project.title}</h2>
+                  <p className="text-sm text-gray-700">
+                    {project.description}{" "}
+                    {project.demoLink && (
+                      <span className="text-red-500 italic text-xs">
+                        (View demo)
+                      </span>
+                    )}
+                  </p>
+                </div>
+                <div className="border rounded-full border-black w-9 aspect-square flex items-center justify-center shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition">
+                  <Image
+                    src={assets.send_icon}
+                    alt="send icon"
+                    className="w-5"
+                    width={100}
+                  />
+                </div>
               </div>
-              <div className="border rounded-full border-black w-9 aspect-square flex items-center justify-center shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition">
-                <Image
-                  src={assets.send_icon}
-                  alt="send icon"
-                  className="w-5"
-                  width={100}
-                />
-              </div>
-            </div>
-          </motion.div>
-        ))}
+            </motion.div>
+          );
+
+          // Nếu có demoLink thì wrap card trong <a>
+          return project.demoLink ? (
+            <a
+              key={index}
+              href={project.demoLink}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {card}
+            </a>
+          ) : (
+            card
+          );
+        })}
       </motion.div>
 
       <motion.a
